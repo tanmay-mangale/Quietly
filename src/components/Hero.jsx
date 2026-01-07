@@ -1,9 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link,useNavigate } from "react-router-dom";
 import { useTypewriter, Cursor } from "react-simple-typewriter";
 
 
 export default function Hero() {
+   const navigate = useNavigate()
+
     const [text] = useTypewriter({
     words: ["anonymously.", "safely.", "without fear."],
     loop: true,
@@ -19,7 +21,7 @@ export default function Hero() {
           <Cursor cursorStyle="|" />
          </span>
       </h2>
-      <button className="border-blue-500 flex items-center hover:bg-blue-500 hover:text-white gap-2 text-xl border-2 px-8 py-3 mt-6 rounded-full">Report An Issue <ArrowUpRight /></button>
+      <button onClick={() => navigate('/form')} className="border-blue-500 flex items-center hover:bg-blue-500 hover:text-white gap-2 text-xl border-2 px-8 py-3 mt-6 rounded-full">Report An Issue <ArrowUpRight /></button>
    </div>
   );
 }

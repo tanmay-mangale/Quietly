@@ -2,7 +2,7 @@ import { Lock, EyeOff, ShieldCheck } from "lucide-react";
 
 export default function WhyTrustPage() {
   return (
-    <div className="min-h-screen px-6 py-28">
+    <div id="trust" className="min-h-screen px-6 py-28">
 
       {/* Hero Statement */}
       <section className="max-w-5xl mx-auto text-center mb-32">
