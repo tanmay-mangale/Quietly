@@ -1,0 +1,20 @@
+import React from 'react'
+import { ArrowUpRight } from 'lucide-react'
+import HowItWorksPage from '../pages/HowItWorksPage'
+
+const Navbar = () => {
+  return (
+    <div className='flex items-center px-12 justify-between py-8'>
+      <h1 className='text-bold text-3xl font-bold'>
+        Quietly
+      </h1>
+      <div className='flex items-center gap-14 text-lg'>
+        <a href="">About</a>
+        <a href="">How it Works</a>
+        <button className='rounded-full flex items-center gap-2 text-white bg-blue-500 px-5 py-3 cursor-pointer hover:bg-blue-600'>Report an Issue<ArrowUpRight/></button>
+      </div>
+    </div>
+  )
+}
+
+export default Navbar
