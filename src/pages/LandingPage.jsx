@@ -4,6 +4,7 @@ import HowItWorksPage from "./HowItWorksPage";
 import WhyTrustPage from "./WhyToTrustPage";
 import Footer from "./Footer";
 
+
 export default function LandingPage() {
   return (
     <div>
