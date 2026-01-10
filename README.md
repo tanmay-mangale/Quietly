@@ -109,7 +109,7 @@ project-root/
 │
 ├── README.nd
 └── package.json
-
+```
 
 ## 🚀 Getting Started
 
@@ -118,12 +118,14 @@ project-root/
 ```bash
 git clone https://github.com/tanmay-mangale/Quietly.git
 cd Quietly
+```
 
 ### 2️⃣ Frontend setup
 
 ```bash
 npm install
 npm run dev
+```
 
 Runs at: http://localhost:5173
 
@@ -133,6 +135,7 @@ Runs at: http://localhost:5173
 cd server
 npm install
 node index.js
+```
 
 Runs at: http://localhost:5000
 
