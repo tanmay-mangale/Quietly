@@ -95,20 +95,24 @@ This follows **Responsible AI principles**.
 
 ### 🚀 Getting Started
 
-# 1️⃣ Clone the repository
+### 1️⃣ Clone the repository
 git clone https://github.com/tanmay-mangale/Quietly.git
+
 cd Quietly
 
 
-# 2️⃣ Frontend setup
+### 2️⃣ Frontend setup
 npm install
+
 npm run dev
 
 Runs at: http://localhost:5173
 
-# 3️⃣ Backend setup
+### 3️⃣ Backend setup
 cd server
+
 npm install
+
 node index.js
 
 
@@ -117,5 +121,6 @@ Runs at: http://localhost:5000
 ### 🔑 Environment Variables
 
 
-Create a .env file inside server/:
+Create a .env file inside server/
+
 GEMINI_API_KEY=your_api_key_here
