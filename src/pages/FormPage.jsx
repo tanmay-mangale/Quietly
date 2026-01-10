@@ -106,7 +106,7 @@ const FormPage = () => {
         {/* Error Alert */}
         {error && (
           <div className="mt-6 bg-red-50 border border-red-200 rounded-xl p-4 flex gap-3">
-            <AlertCircle className="text-red-600 flex-shrink-0" size={20} />
+            <AlertCircle className="text-red-600 shrink-0" size={20} />
             <p className="text-sm text-red-800">{error}</p>
           </div>
         )}
