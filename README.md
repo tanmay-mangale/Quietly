@@ -1,16 +1,126 @@
-# React + Vite
+# Quietly
+### Anonymous AI-Powered Campus Issue Reporting System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Quietly is a privacy-first web platform that allows students to report campus issues **anonymously**.  
+AI (Gemini) processes raw complaints and converts them into **clear, actionable insights** for administrators — without exposing any individual.
 
-Currently, two official plugins are available:
+> **Problems should be visible. People should not.**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🔍 Problem
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+In campuses and institutions:
+- Students fear reporting issues due to identity exposure
+- Existing systems collect raw complaints, not insights
+- Admins face noise, duplicates, and false urgency
+- Serious issues often go unnoticed
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 💡 Solution
+
+Quietly solves this by:
+- Allowing **anonymous issue reporting**
+- Using **AI (Gemini)** to:
+  - Reject spam and fake complaints
+  - Detect abuse and jokes
+  - Understand issue type and severity
+  - Convert text into structured data
+- Showing admins **only aggregated insights**, not raw complaints
+
+---
+
+## ⚙️ How It Works (Flow)
+
+1. Student submits an issue anonymously  
+2. Firebase creates a temporary anonymous ID  
+3. Data is sent to the Express backend  
+4. Gemini AI:
+   - Validates the complaint
+   - Rejects nonsense or fake inputs
+   - Decides category and severity
+5. Issues are clustered and stored in Firestore  
+6. Admin dashboard shows prioritized issues
+
+---
+
+## 🤖 What the AI Does
+
+The AI:
+- Filters spam (e.g. jokes, imaginary issues)
+- Detects abuse or inappropriate content
+- Identifies issue category (Food, WiFi, Safety, etc.)
+- Assigns severity objectively (1–5)
+- Clusters duplicate complaints into one issue
+
+The AI **does not**:
+- Identify students
+- Store personal data
+- Make decisions for admins
+
+---
+
+## 🔐 Privacy & Ethics
+
+- No name, email, phone number collected
+- Firebase Anonymous Authentication is used only to prevent misuse
+- Anonymous ID is never shown to admin
+- Admins see **issues**, not people
+- Sensitive issues are handled separately
+
+This follows **Responsible AI principles**.
+
+---
+
+## 🧠 Technologies Used
+
+### Frontend
+- React (Vite)
+- Tailwind CSS
+
+### Backend
+- Node.js
+- Express.js
+- Gemini API (Google Generative AI)
+
+### Database & Auth
+- Firebase Firestore
+- Firebase Anonymous Authentication
+- Firebase Admin SDK
+
+---
+
+
+
+### 🚀 Getting Started
+
+### 1️⃣ Clone the repository
+git clone https://github.com/tanmay-mangale/Quietly.git
+
+cd Quietly
+
+
+### 2️⃣ Frontend setup
+npm install
+
+npm run dev
+
+Runs at: http://localhost:5173
+
+### 3️⃣ Backend setup
+cd server
+
+npm install
+
+node index.js
+
+
+Runs at: http://localhost:5000
+
+### 🔑 Environment Variables
+
+
+Create a .env file inside server/
+
+GEMINI_API_KEY=your_api_key_here
