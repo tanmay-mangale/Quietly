@@ -98,7 +98,7 @@ const FormPage = () => {
 
         {/* Trust message */}
         <div className="mt-4 text-center text-sm text-gray-700">
-          ðŸ”’ No name, email, or personal data is collected.
+          🔒 No name, email, or personal data is collected.
           <br />
           A temporary anonymous ID is used only to prevent misuse.
         </div>
