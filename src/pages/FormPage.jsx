@@ -1,46 +1,75 @@
 import { useState, useEffect } from "react";
-import { CircleCheck } from "lucide-react";
+import { CircleCheck, AlertCircle } from "lucide-react";
 import { signInAnonymously } from "firebase/auth";
-import { addDoc, collection, serverTimestamp } from "firebase/firestore";
-import { auth, db } from "../firebase";
+import { auth } from "../firebase";
 
 const FormPage = () => {
+  const [authReady, setAuthReady] = useState(false);
   const [description, setDescription] = useState("");
   const [location, setLocation] = useState("");
   const [category, setCategory] = useState("");
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
 
-  // ✅ Anonymous login (required)
+  // âœ… Anonymous login
   useEffect(() => {
-    signInAnonymously(auth).catch(console.error);
+    signInAnonymously(auth)
+      .then(() => setAuthReady(true))
+      .catch(console.error);
   }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!description.trim()) return;
+    setError(""); // Clear previous errors
+    
+    if (!authReady) {
+      setError("Please wait a moment and try again.");
+      return;
+    }
+
+    if (!description.trim()) {
+      setError("Please describe the issue.");
+      return;
+    }
 
     try {
       setLoading(true);
 
-      await addDoc(collection(db, "complaints"), {
-        description,
-        location: location || null,
-        category: category || null,
-        createdAt: serverTimestamp(),
-        processed: false,
+      const anonymousId = auth.currentUser?.uid;
+
+      const res = await fetch("http://localhost:5000/process-complaint", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          description,
+          location,
+          category,
+          anonymousId,
+        }),
       });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        // Show the specific error from server
+        setError(data.error || "Something went wrong. Please try again.");
+        console.error("Server error:", data);
+        return;
+      }
 
       setSubmitted(true);
     } catch (err) {
-      console.error(err);
-      alert("Something went wrong. Please try again.");
+      console.error("Request failed:", err);
+      setError("Unable to connect to server. Please check your connection.");
     } finally {
       setLoading(false);
     }
   };
 
-  // ✅ Success state
+  // âœ… Success screen
   if (submitted) {
     return (
       <div className="min-h-screen flex items-center justify-center px-4">
@@ -58,26 +87,32 @@ const FormPage = () => {
   return (
     <div className="flex justify-center px-4 py-16">
       <div className="w-full max-w-xl bg-white/80 backdrop-blur-xl rounded-2xl shadow-xl p-6 sm:p-8">
-
         {/* Header */}
         <h2 className="text-2xl sm:text-3xl font-bold text-center">
           Report an Issue
         </h2>
 
         <p className="text-center text-gray-600 mt-2">
-          Share what’s happening. We’ll take care of the rest.
+          Share what's happening. We'll take care of the rest.
         </p>
 
         {/* Trust message */}
         <div className="mt-4 text-center text-sm text-gray-700">
-          🔒 No name, email, or personal data is collected.
+          ðŸ”’ No name, email, or personal data is collected.
           <br />
-          Your report is processed anonymously using AI.
+          A temporary anonymous ID is used only to prevent misuse.
         </div>
+
+        {/* Error Alert */}
+        {error && (
+          <div className="mt-6 bg-red-50 border border-red-200 rounded-xl p-4 flex gap-3">
+            <AlertCircle className="text-red-600 flex-shrink-0" size={20} />
+            <p className="text-sm text-red-800">{error}</p>
+          </div>
+        )}
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="mt-8 space-y-6">
-
           {/* Description */}
           <div>
             <label className="block font-medium mb-2">
@@ -88,13 +123,16 @@ const FormPage = () => {
               rows={5}
               required
               value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder="What’s happening? Where is it happening? Since when?"
+              onChange={(e) => {
+                setDescription(e.target.value);
+                setError(""); // Clear error when user types
+              }}
+              placeholder="What's happening? Where is it happening? Since when?"
               className="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-600"
             />
 
             <p className="text-xs text-gray-500 mt-1">
-              Example: “WiFi hasn’t been working in the library for the past week.”
+              Example: "WiFi hasn't been working in the library for the past week."
             </p>
           </div>
 
@@ -156,4 +194,4 @@ const FormPage = () => {
   );
 };
 
-export default FormPage ;
+export default FormPage;
