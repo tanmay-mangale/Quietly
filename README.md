@@ -91,56 +91,31 @@ This follows **Responsible AI principles**.
 
 ---
 
-## 📁 Project Structure
 
-## 📁 Project Structure
 
-```txt
-project-root/
-│
-├── src/                         # React frontend
-│   ├── pages/
-│   └── components/
-│
-├── server/                      # Express backend
-│   ├── index.js
-│   ├── .env                     # Gemini API key (not committed)
-│   └── serviceAccountKey.json   # Firebase admin key (not committed)
-│
-├── README.nd
-└── package.json
-```
+### 🚀 Getting Started
 
-## 🚀 Getting Started
-
-### 1️⃣ Clone the repository
-
-```bash
+# 1️⃣ Clone the repository
 git clone https://github.com/tanmay-mangale/Quietly.git
 cd Quietly
-```
 
-### 2️⃣ Frontend setup
 
-```bash
+# 2️⃣ Frontend setup
 npm install
 npm run dev
-```
 
 Runs at: http://localhost:5173
 
-### 3️⃣ Backend setup
-
-```bash
+# 3️⃣ Backend setup
 cd server
 npm install
 node index.js
-```
+
 
 Runs at: http://localhost:5000
 
 ### 🔑 Environment Variables
 
-```txt
+
 Create a .env file inside server/:
 GEMINI_API_KEY=your_api_key_here
